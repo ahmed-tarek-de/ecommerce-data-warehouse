@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ecommerce Sales Dashboard</title>
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light dark;--bg:#f4f3ef;--card:#fff;--ink:#0b0b0b;--ink2:#52514e;--mut:#898781;--line:#e1e0d9;--kpi:#eceae4}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#151515;--card:#1f1f1f;--ink:#f0efec;--ink2:#c3c2b7;--mut:#898781;--line:#2c2c2a;--kpi:#2a2a28}}
+:root[data-theme="dark"]{--bg:#151515;--card:#1f1f1f;--ink:#f0efec;--ink2:#c3c2b7;--mut:#898781;--line:#2c2c2a;--kpi:#2a2a28}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding:20px}
+.wrap{max-width:1100px;margin:0 auto}
+header{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;flex-wrap:wrap;gap:8px}
+h1{font-size:20px;font-weight:500;margin:0}
+.sl{display:flex;gap:8px;font-size:12px;color:var(--ink2)}
+.sl div{border:1px solid var(--line);border-radius:8px;padding:5px 12px;background:var(--card)}
+.grid{display:grid;gap:12px;margin-bottom:12px}
+.k4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.c2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.k{background:var(--kpi);border-radius:10px;padding:14px 16px}
+.k p{margin:0 0 4px;font-size:12px;color:var(--ink2)}
+.k b{font-size:26px;font-weight:500}
+.p{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.p h3{font-size:13px;font-weight:500;margin:0 0 10px}
+.p h3 span{font-weight:400;color:var(--mut);font-size:11px}
+.w{position:relative;height:230px}
+.note{font-size:11px;color:var(--mut);text-align:center;margin-top:8px}
+@media(max-width:720px){.k4{grid-template-columns:repeat(2,minmax(0,1fr))}.c2{grid-template-columns:minmax(0,1fr)}}
+</style></head><body><div class="wrap">
+<header><h1>Ecommerce sales dashboard</h1><div class="sl"><div>Year: All</div><div>Category: All</div></div></header>
+<div class="grid k4">
+<div class="k"><p>Completed sales</p><b>1.97M</b></div>
+<div class="k"><p>Completed orders</p><b>8,420</b></div>
+<div class="k"><p>Units sold</p><b>21,350</b></div>
+<div class="k"><p>Cancellation rate</p><b>8.4%</b></div></div>
+<div class="grid"><div class="p"><h3>Q1 - Monthly completed sales <span>(K)</span></h3><div class="w"><canvas id="c1" role="img" aria-label="Monthly completed sales line chart"></canvas></div></div></div>
+<div class="grid c2">
+<div class="p"><h3>Q2 - Sales by category <span>(K)</span></h3><div class="w"><canvas id="c2" role="img" aria-label="Sales by category bar chart"></canvas></div></div>
+<div class="p"><h3>Q3 - Top 10 customers <span>(K)</span></h3><div class="w"><canvas id="c3" role="img" aria-label="Top 10 customers bar chart"></canvas></div></div></div>
+<div class="grid c2">
+<div class="p"><h3>Q4 - Top shipping cities <span>(K)</span></h3><div class="w"><canvas id="c4" role="img" aria-label="Top shipping cities bar chart"></canvas></div></div>
+<div class="p"><h3>Q5 - Top products by units</h3><div class="w"><canvas id="c5" role="img" aria-label="Top products by units bar chart"></canvas></div></div></div>
+<div class="grid c2">
+<div class="p"><h3>Q6 - Payment methods <span>(% of orders)</span></h3><div class="w"><canvas id="c6" role="img" aria-label="Payment methods bar chart"></canvas></div></div>
+<div class="p"><h3>Q7 - Cancellation rate by month <span>(%)</span></h3><div class="w"><canvas id="c7" role="img" aria-label="Monthly cancellation rate line chart"></canvas></div></div></div>
+<div class="note">Sample data - illustrative only</div>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<script>
+const B='#2a78d6',O='#eb6834',T='#898781',G='rgba(137,135,129,0.2)';
+Chart.defaults.font.size=11;Chart.defaults.color=T;
+const base=h=>({responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},indexAxis:h?'y':'x',scales:{x:{grid:{display:h,color:G},ticks:{color:T}},y:{grid:{display:!h,color:G},ticks:{color:T},beginAtZero:true}}});
+const bar=(id,l,d,h)=>new Chart(document.getElementById(id),{type:'bar',data:{labels:l,datasets:[{data:d,backgroundColor:B,borderRadius:4,maxBarThickness:18}]},options:base(h)});
+const M=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const line=(id,d,c,f)=>new Chart(document.getElementById(id),{type:'line',data:{labels:M,datasets:[{data:d,borderColor:c,backgroundColor:f?'rgba(42,120,214,0.1)':'transparent',fill:!!f,tension:0.3,borderWidth:2,pointRadius:3,pointBackgroundColor:c}]},options:base(false)});
+line('c1',[118,126,141,133,152,160,171,165,158,182,201,236],B,true);
+bar('c2',['Electronics','Fashion','Home','Beauty','Sports','Books'],[750,433,335,236,138,79],true);
+bar('c3',['C-1042','C-0877','C-2210','C-1519','C-0334','C-1988','C-0721','C-2045','C-1370','C-0912'],[48,44,41,39,37,35,33,32,30,29]);
+bar('c4',['Cairo','Alexandria','Giza','Mansoura','Tanta','Aswan','Luxor','Suez','Ismailia','Damietta'],[520,310,280,120,95,80,72,65,58,50],true);
+bar('c5',['Wireless earbuds','Phone case','USB-C cable','T-shirt','Water bottle','Desk lamp','Face cream','Sneakers','Backpack','Notebook'],[1840,1610,1490,1270,1130,980,910,860,790,740],true);
+bar('c6',['Cash on Delivery','Credit Card','Wallet','Fawry','Debit Card','Bank Transfer'],[34,27,18,12,6,3],true);
+line('c7',[7.2,8.1,6.9,9.4,8.8,7.5,6.3,8.9,10.6,9.2,8.0,10.9],O,false);
+</script></body></html>
